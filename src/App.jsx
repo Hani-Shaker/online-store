@@ -3,6 +3,7 @@ import MainLayout from './components/MainLayout';
 import GuestRoute from './routes/GuestRoute';
 import UserRoute from './routes/UserRoute';
 import PagePlaceholder from './pages/PagePlaceholder';
+import Wishlist from './pages/Wishlist'; 
 
 const P = (title) => <PagePlaceholder title={title} />;
 
@@ -26,7 +27,10 @@ export default function App() {
         {/* Logged-in users only */}
         <Route element={<UserRoute />}>
           <Route path="/cart" element={P('Cart')} />
-          <Route path="/wishlist" element={P('Wishlist')} />
+          
+          
+          <Route path="/wishlist" element={<Wishlist />} /> 
+          
           <Route path="/checkout" element={P('Checkout')} />
           <Route path="/checkout/payment" element={P('Payment')} />
           <Route path="/order-success" element={P('Order Success')} />
