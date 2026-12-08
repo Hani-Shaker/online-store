@@ -1,5 +1,6 @@
 import React from 'react'
 import Navbar from './Component/Layout/Navbar';
+import Footer from './Component/Layout/footer';
 import {useState} from 'react'
 
 const App = () => {
@@ -14,6 +15,7 @@ const App = () => {
         { activeTab === "shop"      && <div> render shop content </div> }
         { activeTab === "myOrders"  && <div> render my orders content </div> }
         { activeTab === "Whishlist" && <div> ernder Whishlist content </div> }
+        { activeTab === "footer"    && <div> <Footer/> </div> }
       </main>
     </div>
 
