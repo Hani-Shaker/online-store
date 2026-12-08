@@ -3,7 +3,9 @@ import MainLayout from './components/MainLayout';
 import GuestRoute from './routes/GuestRoute';
 import UserRoute from './routes/UserRoute';
 import PagePlaceholder from './pages/PagePlaceholder';
-import Wishlist from './pages/Wishlist'; 
+import Wishlist from './pages/Wishlist';
+import MyOrders from './pages/Orders/UserOrders';
+import OrderDetails from './pages/Orders/OrderDetails';
 
 const P = (title) => <PagePlaceholder title={title} />;
 
@@ -35,8 +37,8 @@ export default function App() {
           <Route path="/checkout/payment" element={P('Payment')} />
           <Route path="/order-success" element={P('Order Success')} />
           <Route path="/profile" element={P('Profile')} />
-          <Route path="/profile/orders" element={P('My Orders')} />
-          <Route path="/profile/orders/:id" element={P('Order Detail')} />
+          <Route path="/profile/orders" element={<MyOrders/>} />
+          <Route path="/profile/orders/:id" element={<OrderDetails />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

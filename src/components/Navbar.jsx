@@ -39,8 +39,7 @@ export default function Navbar() {
   };
 
   const pill = ({ isActive }) =>
-    `rounded-full px-6 py-2.5 text-base font-semibold transition-colors ${
-      isActive ? 'bg-indigo-600 text-white' : 'text-white/80 hover:text-white'
+    `rounded-full px-6 py-2.5 text-base font-semibold transition-colors ${isActive ? 'bg-indigo-600 text-white' : 'text-white/80 hover:text-white'
     }`;
 
   return (
@@ -66,7 +65,7 @@ export default function Navbar() {
             <Search size={20} />
           </button>
           <button className={iconBtn} onClick={() => setDark((d) => !d)} aria-label="Toggle theme">
-            {dark ? <Moon size={20} /> : <Sun size={20} />}
+            {dark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <Link to="/wishlist" className={`${iconBtn} hidden sm:grid`} aria-label="Wishlist">
             <Heart size={20} />
