@@ -3,7 +3,7 @@ import MainLayout from "./components/MainLayout";
 import GuestRoute from "./routes/GuestRoute";
 import UserRoute from "./routes/UserRoute";
 import PagePlaceholder from "./pages/PagePlaceholder";
-import Home from "./pages/Home";
+// import Home from "./pages/Home";
 import Products from "./pages/Products";
 import Login from "./pages/Login";
 import Wishlist from "./pages/Wishlist";
@@ -17,7 +17,7 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout />}>
         {/* Public */}
-        <Route path="/" element={<Home />} />
+        {/* <Route path="/" element={<Home />} /> */}
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={P("Product Detail")} />
 

@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
-import Footer from './Footer';
+// import Footer from './Footer';
 
 // Pages manage their own width and padding (the Home hero is full width)
 export default function MainLayout() {
@@ -8,7 +8,7 @@ export default function MainLayout() {
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1"><Outlet /></main>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 }
