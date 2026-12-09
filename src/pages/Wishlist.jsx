@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import wishlistService from '../services/wishlistService';
+import { useWishlist } from '../context/WishlistContext';
+import { useCart } from '../context/CartContext';
 import api, { getErrorMessage } from '../api/axios';
 import { toast } from 'react-toastify';
 import { Trash2, ShoppingCart } from 'lucide-react';
 
 export default function Wishlist() {
+  const { refresh: refreshWishlist } = useWishlist();
+  const { refreshCart } = useCart();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -13,8 +17,6 @@ export default function Wishlist() {
     try {
       setLoading(true);
       const data = await wishlistService.getWishlist();
-      
-      console.log("Wishlist Data:", data);
       
       // Deep extraction to find the actual array of products
       let extractedArray = [];
@@ -52,6 +54,7 @@ export default function Wishlist() {
     try {
       await wishlistService.removeFromWishlist(productId);
       setItems((prev) => prev.filter((item) => (item.product?._id || item._id) !== productId));
+      refreshWishlist();
       toast.success("Removed from wishlist");
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -63,6 +66,7 @@ export default function Wishlist() {
     try {
       await wishlistService.clearWishlist();
       setItems([]);
+      refreshWishlist();
       toast.success("Wishlist cleared");
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -75,6 +79,8 @@ export default function Wishlist() {
       await wishlistService.removeFromWishlist(productId);
       
       setItems((prev) => prev.filter((item) => (item.product?._id || item._id) !== productId));
+      refreshWishlist();
+      refreshCart();
       toast.success("Moved to cart successfully!");
     } catch (error) {
       toast.error(getErrorMessage(error));
