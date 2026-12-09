@@ -5,7 +5,7 @@ export default function MainLayout() {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <main className="mx-auto max-w-6xl p-4 sm:p-8"><Outlet /></main>
+      <main className="mx-auto max-w-7xl p-4 sm:p-8"><Outlet /></main>
     </div>
   );
 }
