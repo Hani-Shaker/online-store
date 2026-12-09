@@ -1,8 +1,10 @@
+
 import { Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from './components/MainLayout';
 import GuestRoute from './routes/GuestRoute';
 import UserRoute from './routes/UserRoute';
 import PagePlaceholder from './pages/PagePlaceholder';
+import Cart from './pages/Cart';
 
 const P = (title) => <PagePlaceholder title={title} />;
 
@@ -25,7 +27,7 @@ export default function App() {
 
         {/* Logged-in users only */}
         <Route element={<UserRoute />}>
-          <Route path="/cart" element={P('Cart')} />
+          <Route path="/cart" element={<Cart />} />
           <Route path="/wishlist" element={P('Wishlist')} />
           <Route path="/checkout" element={P('Checkout')} />
           <Route path="/checkout/payment" element={P('Payment')} />
