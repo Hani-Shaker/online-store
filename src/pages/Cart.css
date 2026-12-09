@@ -1,17 +1,9 @@
-
-
-/* =========================
-   Cart Page - Modern Store
-========================= */
-
 .cart-page {
   min-height: 100vh;
   padding: 32px;
   background: #f5f6fa;
   color: #25334a;
 }
-
-/* Header */
 
 .cart-header {
   margin-bottom: 26px;
@@ -31,7 +23,6 @@
   font-size: 14px;
 }
 
-/* Clear Cart */
 
 .clear-cart-btn {
   display: block;
@@ -53,8 +44,6 @@
   border-color: #f3d1d3;
 }
 
-/* Layout */
-
 .cart-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 330px;
@@ -68,7 +57,6 @@
   gap: 16px;
 }
 
-/* Product Card */
 
 .cart-product {
   display: flex;
@@ -92,7 +80,7 @@
   border-color: #dedcf4;
 }
 
-/* Product Image */
+
 
 .cart-product img {
   width: 105px;
@@ -110,7 +98,6 @@
   transform: scale(1.04);
 }
 
-/* Product Image */
 
 .cart-product img {
   width: 105px;
@@ -120,8 +107,6 @@
   background: #f2f1fb;
   border-radius: 11px;
 }
-
-/* Product Info */
 
 .product-info {
   flex: 1;
@@ -147,7 +132,6 @@
   font-weight: 700;
 }
 
-/* Quantity */
 
 .quantity-control {
   display: flex;
@@ -185,7 +169,6 @@
   font-weight: 700;
 }
 
-/* Product Total */
 
 .product-total {
   min-width: 80px;
@@ -194,8 +177,6 @@
   font-size: 14px;
   font-weight: 700;
 }
-
-/* Remove */
 
 .remove-btn {
   padding: 8px 10px;
@@ -213,8 +194,6 @@
   background: #fce3e4;
   color: #b9434e;
 }
-
-/* Summary */
 
 .cart-summary {
   position: sticky;
@@ -261,7 +240,6 @@
   font-size: 21px;
 }
 
-/* Checkout */
 
 .checkout-btn {
   width: 100%;
@@ -284,7 +262,6 @@
   transform: translateY(-1px);
 }
 
-/* Empty Cart */
 
 .empty-cart {
   padding: 65px 20px;
@@ -336,7 +313,6 @@
   background: #57539e;
 }
 
-/* Responsive */
 
 @media (max-width: 1000px) {
   .cart-content {
@@ -375,7 +351,7 @@
     margin-left: auto;
   }
 }
-/* Coupon Section */
+
 .coupon-box {
   margin: 20px 0;
   padding: 16px;

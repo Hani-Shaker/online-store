@@ -32,13 +32,11 @@ const initialItems = [
 export default function Cart() {
   const [items, setItems] = useState(initialItems);
 
-  // Coupon States
+
   const [couponCode, setCouponCode] = useState('');
   const [discount, setDiscount] = useState(0);
   const [couponMessage, setCouponMessage] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
-
-  // Update Product Quantity
   const updateQuantity = (id, amount) => {
     setItems((prev) =>
       prev.map((item) =>
@@ -49,12 +47,12 @@ export default function Cart() {
     );
   };
 
-  // Remove Product
+
   const removeItem = (id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  // Clear Cart
+
   const handleClearCart = () => {
     setItems([]);
     setDiscount(0);
@@ -63,7 +61,7 @@ export default function Cart() {
     setCouponApplied(false);
   };
 
-  // Apply Coupon
+
   const applyCoupon = () => {
     const code = couponCode.trim().toUpperCase();
 
@@ -82,7 +80,7 @@ export default function Cart() {
     }
   };
 
-  // Calculate Prices
+
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -157,13 +155,13 @@ export default function Cart() {
             <div className="cart-summary">
               <h2>Order Summary</h2>
 
-              {/* Subtotal */}
+
               <div className="summary-row">
                 <span>Subtotal</span>
                 <strong>${subtotal.toFixed(2)}</strong>
               </div>
 
-              {/* Coupon Section */}
+
               <div className="coupon-box">
                 <h3>Have a Coupon?</h3>
 
@@ -196,13 +194,13 @@ export default function Cart() {
                 )}
               </div>
 
-              {/* Shipping */}
+
               <div className="summary-row">
                 <span>Shipping</span>
                 <strong>Free</strong>
               </div>
 
-              {/* Discount */}
+
               {discount > 0 && (
                 <div className="summary-row discount-row">
                   <span>Discount ({discount}%)</span>
@@ -210,7 +208,7 @@ export default function Cart() {
                 </div>
               )}
 
-              {/* Total */}
+
               <div className="summary-row total">
                 <span>Total</span>
                 <strong>${total.toFixed(2)}</strong>
