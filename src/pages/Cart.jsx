@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import './TempCart.jsx';
+// import './TempCart.jsx';
 
 const initialItems = [
   {
