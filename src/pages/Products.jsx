@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import ProductCard from '../components/ProductCard';
+// import ProductCard from '../components/ProductCard';
 import Pagination from '../components/Pagination';
 import useProducts from '../hooks/useProducts';
 import { categoryKey, effectivePrice, ratingOf } from '../services/productService';
@@ -120,9 +120,9 @@ export default function Products() {
             </div>
           ) : (
             <>
-              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {/* <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                 {visible.map((p) => <ProductCard key={p._id || p.id} product={p} />)}
-              </div>
+              </div> */}
               <div className="mt-10">
                 <Pagination page={page} totalPages={totalPages} onChange={(n) => update({ page: n })} />
               </div>
