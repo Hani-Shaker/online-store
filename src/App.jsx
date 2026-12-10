@@ -10,9 +10,6 @@ import Products from "./pages/Products";
 import Login from "./pages/Login";
 import Cart from "./pages/Cart";
 
-
-import Products from "./pages/Products";
-import Login from "./pages/Login";
  main
 import Wishlist from "./pages/Wishlist";
 import MyOrders from "./pages/Orders/UserOrders";
@@ -27,7 +24,7 @@ export default function App() {
  feature/cart-wishlist
       
         <Route path="/" element={P("Home")} />
-<Route path="/" element={<Home />} /> */}
+<Route path="/" element={<Home />} />
  main
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={P("Product Detail")} />
