@@ -1,11 +1,19 @@
+ feature/cart-wishlis
+main
 import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import GuestRoute from "./routes/GuestRoute";
 import UserRoute from "./routes/UserRoute";
 import PagePlaceholder from "./pages/PagePlaceholder";
-// import Home from "./pages/Home";
+ feature/cart-wishlist
 import Products from "./pages/Products";
 import Login from "./pages/Login";
+import Cart from "./pages/Cart";
+
+
+import Products from "./pages/Products";
+import Login from "./pages/Login";
+ main
 import Wishlist from "./pages/Wishlist";
 import MyOrders from "./pages/Orders/UserOrders";
 import OrderDetails from "./pages/Orders/OrderDetails";
@@ -16,12 +24,15 @@ export default function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        {/* Public */}
-        {/* <Route path="/" element={<Home />} /> */}
+ feature/cart-wishlist
+      
+        <Route path="/" element={P("Home")} />
+<Route path="/" element={<Home />} /> */}
+ main
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={P("Product Detail")} />
 
-        {/* Guest only */}
+      
         <Route element={<GuestRoute />}>
           <Route path="/register" element={P("Register")} />
           <Route path="/verify-otp" element={P("Verify OTP")} />
@@ -29,9 +40,13 @@ export default function App() {
           <Route path="/forgot-password" element={P("Forgot Password")} />
         </Route>
 
-        {/* Logged-in users only */}
+  
         <Route element={<UserRoute />}>
+ feature/cart-wishlist
+          <Route path="/cart" element={<Cart />} />
+
           <Route path="/cart" element={P("Cart")} />
+ main
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/checkout" element={P("Checkout")} />
           <Route path="/checkout/payment" element={P("Payment")} />
