@@ -1,12 +1,19 @@
-
+ feature/cart-wishlis
+main
 import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import GuestRoute from "./routes/GuestRoute";
 import UserRoute from "./routes/UserRoute";
 import PagePlaceholder from "./pages/PagePlaceholder";
+ feature/cart-wishlist
 import Products from "./pages/Products";
 import Login from "./pages/Login";
 import Cart from "./pages/Cart";
+
+
+import Products from "./pages/Products";
+import Login from "./pages/Login";
+ main
 import Wishlist from "./pages/Wishlist";
 import MyOrders from "./pages/Orders/UserOrders";
 import OrderDetails from "./pages/Orders/OrderDetails";
@@ -17,8 +24,11 @@ export default function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
+ feature/cart-wishlist
       
         <Route path="/" element={P("Home")} />
+<Route path="/" element={<Home />} /> */}
+ main
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={P("Product Detail")} />
 
@@ -32,7 +42,11 @@ export default function App() {
 
   
         <Route element={<UserRoute />}>
+ feature/cart-wishlist
           <Route path="/cart" element={<Cart />} />
+
+          <Route path="/cart" element={P("Cart")} />
+ main
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/checkout" element={P("Checkout")} />
           <Route path="/checkout/payment" element={P("Payment")} />
