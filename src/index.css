@@ -21,7 +21,7 @@ body{
 }
 
 
-button:hover,
+nav button:hover,
 li a:hover{
     background-color: #1e293b;
 }
