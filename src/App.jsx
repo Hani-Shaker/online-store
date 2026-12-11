@@ -15,7 +15,7 @@ const App = () => {
         { activeTab === "shop"      && <div> render shop content </div> }
         { activeTab === "myOrders"  && <div> render my orders content </div> }
         { activeTab === "Whishlist" && <div> ernder Whishlist content </div> }
-        { activeTab === "footer"    && <div> <Footer/> </div> }
+        <Footer/> 
       </main>
     </div>
 
