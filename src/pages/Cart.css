@@ -1,4 +1,3 @@
-/* Theme tokens: light by default, overridden by html.dark (toggled from the Navbar) */
 .cart-page {
   --c-bg: #f5f6fa;
   --c-card: #ffffff;

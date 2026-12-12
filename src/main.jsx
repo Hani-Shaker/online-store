@@ -10,8 +10,6 @@ import { WishlistProvider } from './context/WishlistContext';
 import './index.css';
 import useTheme from './hooks/useTheme';
 
-// Apply the saved theme before the first paint so there is no light flash on reload
-// (Navbar uses the same rule: dark unless the user explicitly chose light)
 document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light');
 
 function ThemedToastContainer() {

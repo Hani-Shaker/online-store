@@ -2,14 +2,12 @@ import axios from "axios";
 
 const api = axios.create({ baseURL: import.meta.env.VITE_API_URL });
 
-// Request interceptor: add the token automatically
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-// Response interceptor: clear the token on 401 (expired / invalid)
 api.interceptors.response.use(
   (res) => res,
   (error) => {
