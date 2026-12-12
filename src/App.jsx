@@ -12,6 +12,7 @@ import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
+import VerifyOtp from "./pages/VerifyOtp";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 
@@ -33,7 +34,7 @@ export default function App() {
 
         <Route element={<GuestRoute />}>
           <Route path="/register" element={<Register />} />
-          <Route path="/verify-otp" element={P("Verify OTP")} />
+          <Route path="/verify-otp" element={<VerifyOtp />} />
           <Route path="/login" element={<Login />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
         </Route>

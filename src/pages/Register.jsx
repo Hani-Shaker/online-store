@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Lock, Mail, User, Zap } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, Phone, User, Zap } from 'lucide-react';
 import { toast } from 'react-toastify';
 import api, { getErrorMessage } from '../api/axios';
 
@@ -11,12 +11,13 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
 
-  const onSubmit = async ({ username, email, password }) => {
+  const onSubmit = async (form) => {
     setError('');
     try {
-      await api.post('/auth/register', { username, email, password });
-      toast.success('Account created! Check your email for the verification code.');
-      navigate('/verify-otp', { state: { email }, replace: true });
+      await api.post('/auth/register/send-otp', form);
+      toast.success('We sent a 6-digit code to your email');
+      // the full payload is kept so the Verify page can resend the code
+      navigate('/verify-otp', { state: { registration: form }, replace: true });
     } catch (err) {
       const msg = getErrorMessage(err);
       setError(msg);
@@ -67,6 +68,19 @@ export default function Register() {
               })} />
           </div>
           {errors.email && <p className={errText}>{errors.email.message}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="phone" className={label}>Phone</label>
+          <div className={wrap}>
+            <Phone size={20} className="text-muted" />
+            <input id="phone" type="tel" inputMode="numeric" autoComplete="tel" placeholder="01012345678" className={input}
+              {...register('phone', {
+                required: 'Enter your phone number.',
+                pattern: { value: /^\d{10,15}$/, message: 'Phone must contain 10 to 15 digits.' },
+              })} />
+          </div>
+          {errors.phone && <p className={errText}>{errors.phone.message}</p>}
         </div>
 
         <div>

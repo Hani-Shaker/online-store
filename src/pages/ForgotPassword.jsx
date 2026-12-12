@@ -12,7 +12,7 @@ const API = {
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
-  const [step, setStep] = useState(0); 
+  const [step, setStep] = useState(0); // 0 = enter email, 1 = enter code + new password
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
@@ -73,7 +73,7 @@ export default function ForgotPassword() {
         {error && <div role="alert" className="mb-5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-500">{error}</div>}
 
         {step === 0 ? (
-          <form onSubmit={emailForm.handleSubmit(({ email: e }) => sendCode(e))} noValidate className="space-y-5">
+          <form key="email-step" onSubmit={emailForm.handleSubmit(({ email: e }) => sendCode(e))} noValidate className="space-y-5">
             <div>
               <label htmlFor="email" className={label}>Email</label>
               <div className={wrap}>
@@ -92,7 +92,7 @@ export default function ForgotPassword() {
             </button>
           </form>
         ) : (
-          <form onSubmit={resetForm.handleSubmit(onReset)} noValidate className="space-y-5">
+          <form key="reset-step" onSubmit={resetForm.handleSubmit(onReset)} noValidate className="space-y-5">
             <div>
               <label htmlFor="otp" className={label}>Reset code</label>
               <div className={wrap}>
