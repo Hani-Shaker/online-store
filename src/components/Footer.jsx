@@ -32,8 +32,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <Link to="/" className="inline-flex items-center gap-3">
-              <img src="/logo.png" alt="Koda Store" className="h-11 rounded-lg bg-white p-1" />
-              <span className="text-xl font-bold tracking-tight text-white">Koda Store</span>
+              <img src="/logo.png" alt="Seven Store" className="h-11 rounded-lg bg-white p-1" />
+              <span className="text-xl font-bold tracking-tight text-white">Seven Store</span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-white/65">
               Curated essentials, modern electronics, and everyday gear delivered right to your door with care.
@@ -89,8 +89,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail size={16} className="shrink-0 text-indigo-400" />
-                <a href="mailto:support@kodastore.com" className="transition-colors hover:text-indigo-400">
-                  support@kodastore.com
+                <a href="mailto:support@Sevenstore.com" className="transition-colors hover:text-indigo-400">
+                  support@Sevenstore.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -102,7 +102,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row">
-          <p>&copy; {year} Koda Store. All rights reserved.</p>
+          <p>&copy; {year} Seven Store. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link to="/products" className="transition-colors hover:text-white">
               Catalog

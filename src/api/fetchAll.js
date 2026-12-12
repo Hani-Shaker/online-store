@@ -1,6 +1,5 @@
 import api from './axios';
 
-// Tolerate different response shapes: [..] / { key: [..] } / { data: [..] }
 const toList = (d, key) =>
   Array.isArray(d) ? d : d?.[key] || d?.data?.[key] || (Array.isArray(d?.data) ? d.data : []);
 
@@ -12,8 +11,6 @@ const pick = (d, ...paths) => {
   return null;
 };
 
-// Loads every page of a paginated endpoint, so totals and stats are not
-// limited to the first page the server returns.
 export async function fetchAllPages(url, key, { limit = 100, maxPages = 100 } = {}) {
   const all = [];
   const seen = new Set();
@@ -31,7 +28,7 @@ export async function fetchAllPages(url, key, { limit = 100, maxPages = 100 } = 
       if (!seen.has(id)) { seen.add(id); all.push(item); added += 1; }
     }
 
-    if (added === 0) break;                                   // empty page, or the server ignores `page`
+    if (added === 0) break;                                 
     if (totalPages !== null && page >= totalPages) break;
     if (totalPages === null && total !== null && all.length >= total) break;
     page += 1;

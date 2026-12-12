@@ -5,7 +5,6 @@ import { useAuth } from './AuthContext';
 const CartContext = createContext(null);
 export const useCart = () => useContext(CartContext);
 
-// Starter version: itemCount + refreshCart(). Call refreshCart() after any cart change.
 export function CartProvider({ children }) {
   const { token } = useAuth();
   const [itemCount, setItemCount] = useState(0);

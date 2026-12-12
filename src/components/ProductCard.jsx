@@ -11,12 +11,6 @@ import { categoryKey, effectivePrice, idOf, imageOf, inStock, ratingOf, reviewCo
 
 const money = (n) => `EGP ${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
-/*
-  Card colours. Each entry = light theme (default) + "theme-dark:" overrides,
-  applied when the Navbar switches the site to dark mode.
-  Light: white card, slate text, indigo accent.
-  Dark:  deep navy card, soft slate text, brighter indigo accent with a subtle glow.
-*/
 const c = {
   card: 'bg-white ring-slate-200/80 shadow-slate-200/60 hover:ring-indigo-300 hover:shadow-indigo-500/10 theme-dark:bg-[#0F172A] theme-dark:ring-white/10 theme-dark:shadow-black/40 theme-dark:hover:ring-indigo-400/50 theme-dark:hover:shadow-indigo-500/20',
   media: 'bg-slate-100 theme-dark:bg-slate-800',
@@ -219,7 +213,6 @@ export default function ProductCard({ product, index = 0 }) {
   );
 }
 
-// Placeholder with the same shape and theme colours as the card, shown while products load
 export function ProductCardSkeleton() {
   const bar = 'rounded-md bg-slate-100 theme-dark:bg-slate-800';
   return (

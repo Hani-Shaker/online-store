@@ -98,7 +98,7 @@ export default function MyOrders() {
             setError('');
         }
 
-        const res = await orderServices.getUserOrders({ token });
+        const res = await orderServices.getUserOrders({ params: { page: pageToLoad } });
 
         if (res.success) {
             console.log('Fetched orders:', res.message, res.data);

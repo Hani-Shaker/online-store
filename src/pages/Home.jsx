@@ -184,10 +184,7 @@ export default function Home() {
 
         <div className="relative mx-auto grid max-w-[1600px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
           <div className="space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
-              <Sparkles size={14} />
-              Curated Online Store
-            </span>
+
 
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Discover Essentials Built for <span className="text-indigo-400">Everyday Life</span>
@@ -265,7 +262,7 @@ export default function Home() {
               <div className="grid aspect-[4/3] place-items-center rounded-3xl border border-white/10 bg-white/5 p-8 text-center">
                 <div className="space-y-3">
                   <ShoppingBag size={48} className="mx-auto text-indigo-400" />
-                  <p className="text-lg font-bold text-white">Koda Store</p>
+                  <p className="text-lg font-bold text-white">Seven Store</p>
                   <p className="text-sm text-white/60">Explore our latest arrivals and best sellers.</p>
                 </div>
               </div>
@@ -379,7 +376,7 @@ export default function Home() {
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl font-extrabold sm:text-3xl">Ready to upgrade your everyday setup?</h2>
             <p className="text-sm text-white/70 sm:text-base">
-              Explore the full Koda Store catalog, save your favorites to your wishlist, and track orders effortlessly.
+              Explore the full Seven Store catalog, save your favorites to your wishlist, and track orders effortlessly.
             </p>
           </div>
           <Link

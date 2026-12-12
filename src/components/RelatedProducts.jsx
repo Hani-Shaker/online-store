@@ -3,10 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductCard, { ProductCardSkeleton } from './ProductCard';
 import { categoryKey, idOf, searchProducts } from '../services/productService';
 
-/*
-  Related Products horizontal carousel.
-  Fetches related items from GET /products/search (same category, falling back to popular items).
-*/
+
 export default function RelatedProducts({ currentProduct }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
