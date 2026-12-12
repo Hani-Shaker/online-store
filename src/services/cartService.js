@@ -11,7 +11,7 @@ const normalizeCartItem = (item) => {
     return {
         ...item,
         id: prodID,
-        prodID,
+        productId: prodID,
         name: item?.name || prodData?.name || 'Product',
         category:
             item?.category?.name ||
@@ -81,10 +81,10 @@ export const getCartItems = async () => {
 };
 
 export const addToCart = (prodID, quantity = 1) =>
-    api.post('/carts/items', { prodID, quantity });
+    api.post('/carts/items', { productId: prodID, quantity });
 
 export const updateCartItemQuantity = async (prodID, quantity) => {
-    const { data } = await api.patch('/carts/items', { prodID, quantity });
+    const { data } = await api.patch('/carts/items', { productId: prodID, quantity });
     return normalizeCart(data);
 };
 
