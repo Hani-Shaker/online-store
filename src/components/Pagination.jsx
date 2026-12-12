@@ -14,7 +14,6 @@ const pageList = (page, total) => {
 
 const base = 'grid h-10 min-w-10 place-items-center rounded-xl px-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
-// props: page (1-based), totalPages, onChange(page)
 export default function Pagination({ page, totalPages, onChange }) {
   if (!totalPages || totalPages <= 1) return null;
   const arrow = `${base} border border-line bg-surface text-fg hover:border-accent/40 hover:text-accent active:scale-95 disabled:pointer-events-none disabled:opacity-40`;

@@ -1,4 +1,3 @@
-// props: open, title, message, confirmText, onConfirm, onCancel, loading
 export default function ConfirmModal({ open, title = 'Are you sure?', message, confirmText = 'Confirm', onConfirm, onCancel, loading }) {
   if (!open) return null;
   return (

@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getErrorMessage } from '../api/axios';
 import { buildBrands, buildCategories, buildTags, getAllProducts } from '../services/productService';
 
-// Small cache shared by Home and Products. It refreshes after 30 seconds,
-// so new products and categories from the admin show up quickly.
 let cache = { products: null, at: 0 };
 const TTL = 30000;
 

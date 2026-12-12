@@ -2,7 +2,6 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { useAuth } from './AuthContext';
 import { addToWishlist, getWishlistIds, removeFromWishlist } from '../services/wishlistService';
 
-// Safe defaults, so a component never crashes if the provider is missing
 const WishlistContext = createContext({
   ids: new Set(),
   count: 0,
@@ -12,7 +11,6 @@ const WishlistContext = createContext({
 });
 export const useWishlist = () => useContext(WishlistContext);
 
-// count: use it for the badge on the Navbar heart icon
 export function WishlistProvider({ children }) {
   const { token } = useAuth();
   const [ids, setIds] = useState(new Set());
