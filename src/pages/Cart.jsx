@@ -1,201 +1,218 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { Loader2 } from 'lucide-react';
 import { getErrorMessage } from '../api/axios';
 import { useCart } from '../context/CartContext';
-import { clearCart, getCart, removeCartItem, updateCartItem } from '../services/cartService';
-import ErrorState from '../components/ErrorState';
-import Spinner from '../components/Spinner';
+import {
+  applyCartCoupon,
+  clearCart,
+  removeCartCoupon,
+  removeCartItem,
+  updateCartItemQuantity,
+} from '../services/cartService';
 import './Cart.css';
-
-const money = (value) =>
-  new Intl.NumberFormat('en-EG', {
-    style: 'currency',
-    currency: 'EGP',
-    minimumFractionDigits: 2,
-  }).format(Number(value) || 0);
-
-// The API may return item.product as a populated object or just an id
-const productOf = (item) => (item.product && typeof item.product === 'object' ? item.product : {});
-const idOfItem = (item) => productOf(item)._id || productOf(item).id || item.product || item._id;
-const nameOf = (item) => item.name || productOf(item).name || 'Product';
-const imageOf = (item) =>
-  item.image || item.images?.[0]?.url || productOf(item).image || productOf(item).images?.[0]?.url || '';
-const categoryOf = (item) => {
-  const c = item.category ?? productOf(item).category;
-  return typeof c === 'object' ? c?.name || '' : c || '';
-};
-const priceOf = (item) => Number(item.price ?? productOf(item).price) || 0;
-const qtyOf = (item) => Number(item.quantity) || 1;
 
 export default function Cart() {
   const navigate = useNavigate();
-  const { refreshCart } = useCart();
-
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [busyId, setBusyId] = useState(null); // id of the item being updated, or 'all'
+  const { cart, cartItems: items, loading, refreshCart } = useCart();
 
   const [couponCode, setCouponCode] = useState('');
-  const [discount, setDiscount] = useState(0);
   const [couponMessage, setCouponMessage] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
-
-  const loadCart = useCallback(async () => {
-    try {
-      setError('');
-      const cart = await getCart();
-      setItems(cart.items);
-    } catch (err) {
-      setError(getErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [removingId, setRemovingId] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    loadCart();
-  }, [loadCart]);
+    refreshCart();
+  }, [refreshCart]);
 
-  // Run an API change, then re-sync the list and the Navbar badge from the server
-  const mutate = async (id, action) => {
-    setBusyId(id);
-    try {
-      await action();
-      await loadCart();
-      refreshCart();
-    } catch (err) {
-      toast.error(getErrorMessage(err));
-    } finally {
-      setBusyId(null);
-    }
-  };
-
-  const updateQuantity = (item, amount) => {
-    const next = qtyOf(item) + amount;
-    if (next < 1) return;
-    mutate(idOfItem(item), () => updateCartItem(idOfItem(item), next));
-  };
-
-  const removeItem = (item) => mutate(idOfItem(item), () => removeCartItem(idOfItem(item)));
-
-  const handleClearCart = () => {
-    mutate('all', clearCart);
-    setDiscount(0);
-    setCouponCode('');
-    setCouponMessage('');
-    setCouponApplied(false);
-  };
-
-  // Coupons are UI-only for now (there is no coupon endpoint yet)
-  const applyCoupon = () => {
-    const code = couponCode.trim().toUpperCase();
-
-    if (code === 'SAVE10') {
-      setDiscount(10);
-      setCouponMessage('10% discount applied successfully!');
-      setCouponApplied(true);
-    } else if (code === 'SAVE20') {
-      setDiscount(20);
-      setCouponMessage('20% discount applied successfully!');
+  useEffect(() => {
+    if (cart.coupon) {
+      setCouponCode(cart.coupon);
       setCouponApplied(true);
     } else {
-      setDiscount(0);
-      setCouponMessage('Invalid coupon code. Try again.');
       setCouponApplied(false);
+    }
+  }, [cart.coupon]);
+
+  const updateQuantity = async (item, amount) => {
+    const new_quantity = item.quantity + amount;
+    if (new_quantity < 1 || new_quantity > 100 || busy) return;
+
+    try {
+      setBusy(true);
+      await updateCartItemQuantity(item.productId, new_quantity);
+      await refreshCart();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+      await refreshCart();
+    } finally {
+      setBusy(false);
     }
   };
 
-  const subtotal = items.reduce((sum, item) => sum + priceOf(item) * qtyOf(item), 0);
-  const discountAmount = (subtotal * discount) / 100;
-  const total = subtotal - discountAmount;
+  const removeItem = async (productId) => {
+    if (busy) return;
 
-  if (loading) {
-    return (
-      <div className="grid min-h-[50vh] place-items-center">
-        <Spinner className="h-10 w-10" />
-      </div>
-    );
-  }
+    try {
+      setBusy(true);
+      setRemovingId(productId);
+      await removeCartItem(productId);
+      await refreshCart();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+      await refreshCart();
+    } finally {
+      setRemovingId(null);
+      setBusy(false);
+    }
+  };
 
-  if (error) {
-    return (
-      <div className="mx-auto max-w-2xl px-4 py-10">
-        <ErrorState message={error} onRetry={() => { setLoading(true); loadCart(); }} />
-      </div>
-    );
-  }
+  const handleClearCart = async () => {
+    if (busy) return;
 
-  const busy = busyId !== null;
+    try {
+      setBusy(true);
+      await clearCart();
+      setCouponCode('');
+      setCouponMessage('');
+      setCouponApplied(false);
+      await refreshCart();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+      await refreshCart();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const applyCoupon = async () => {
+    if (busy) return;
+    const code = couponCode.trim().toUpperCase();
+
+    if (!code) {
+      if (cart.coupon) {
+        try {
+          setBusy(true);
+          const res = await removeCartCoupon();
+          setCouponMessage(res?.message || 'Coupon removed.');
+          setCouponApplied(false);
+          await refreshCart();
+        } catch (err) {
+          setCouponMessage(getErrorMessage(err));
+          setCouponApplied(false);
+          await refreshCart();
+        } finally {
+          setBusy(false);
+        }
+      } else {
+        setCouponMessage('Please enter a coupon code.');
+        setCouponApplied(false);
+      }
+      return;
+    }
+
+    try {
+      setBusy(true);
+      const res = await applyCartCoupon(code);
+      setCouponMessage(res?.message || 'Coupon applied successfully!');
+      setCouponApplied(true);
+      await refreshCart();
+    } catch (err) {
+      setCouponMessage(getErrorMessage(err));
+      setCouponApplied(false);
+      await refreshCart();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const subtotal = cart.subtotal;
+  const discountAmount = cart.discountAmount;
+  const total = cart.total;
 
   return (
     <div className="cart-page">
       <div className="cart-header">
         <h1>Shopping Cart</h1>
-        <p>You have {items.length} {items.length === 1 ? 'item' : 'items'} in your cart</p>
+        <p>You have {items.length} items in your cart</p>
       </div>
 
-      {items.length === 0 ? (
+      {loading && items.length === 0 ? (
+        <div className="empty-cart">
+          <h2>Loading your cart...</h2>
+        </div>
+      ) : items.length === 0 ? (
         <div className="empty-cart">
           <div className="empty-cart-icon">🛒</div>
           <h2>Your Cart is Empty</h2>
-          <p>Looks like you haven't added anything to your cart yet.</p>
+          <p>
+            Looks like you haven't added anything to your cart yet.
+          </p>
 
-          <button onClick={() => navigate('/products')}>Continue Shopping</button>
+          <button onClick={() => navigate('/products')}>
+            Continue Shopping
+          </button>
         </div>
       ) : (
         <>
-          <button className="clear-cart-btn" onClick={handleClearCart} disabled={busy}>
+          <button className="clear-cart-btn" onClick={handleClearCart}>
             Clear Cart
           </button>
 
           <div className="cart-content">
             <div className="cart-products">
-              {items.map((item) => {
-                const id = idOfItem(item);
-                const image = imageOf(item);
-                const rowBusy = busyId === id || busyId === 'all';
+              {items.map((item) => (
+                <div className="cart-product" key={item._id || item.productId}>
+                  <img src={item.image} alt={item.name} />
 
-                return (
-                  <div className="cart-product" key={id} style={rowBusy ? { opacity: 0.6 } : undefined}>
-                    {image ? <img src={image} alt={nameOf(item)} /> : <img alt="" />}
+                  <div className="product-info">
+                    <h3>{item.name}</h3>
+                    <p>{item.category}</p>
+                    <strong>${item.price.toFixed(2)}</strong>
+                  </div>
 
-                    <div className="product-info">
-                      <h3>{nameOf(item)}</h3>
-                      <p>{categoryOf(item)}</p>
-                      <strong>{money(priceOf(item))}</strong>
-                    </div>
+                  <div className="quantity-control">
+                    <button onClick={() => updateQuantity(item, -1)}>
+                      −
+                    </button>
 
-                    <div className="quantity-control">
-                      <button onClick={() => updateQuantity(item, -1)} disabled={busy || qtyOf(item) <= 1}>
-                        −
-                      </button>
+                    <span>{item.quantity}</span>
 
-                      <span>{qtyOf(item)}</span>
-
-                      <button onClick={() => updateQuantity(item, 1)} disabled={busy}>
-                        +
-                      </button>
-                    </div>
-
-                    <div className="product-total">{money(priceOf(item) * qtyOf(item))}</div>
-
-                    <button className="remove-btn" onClick={() => removeItem(item)} disabled={busy}>
-                      Remove
+                    <button onClick={() => updateQuantity(item, 1)}>
+                      +
                     </button>
                   </div>
-                );
-              })}
+
+                  <div className="product-total">
+                    ${(item.price * item.quantity).toFixed(2)}
+                  </div>
+
+                  <button
+                    className="remove-btn"
+                    disabled={busy}
+                    onClick={() => removeItem(item.productId)}
+                  >
+                    {removingId === item.productId ? (
+                      <Loader2 size={16} className="loader animate-spin" />
+                    ) : (
+                      'Remove'
+                    )}
+                  </button>
+                </div>
+              ))}
             </div>
 
             <div className="cart-summary">
               <h2>Order Summary</h2>
 
+
               <div className="summary-row">
                 <span>Subtotal</span>
-                <strong>{money(subtotal)}</strong>
+                <strong>${subtotal.toFixed(2)}</strong>
               </div>
+
 
               <div className="coupon-box">
                 <h3>Have a Coupon?</h3>
@@ -208,37 +225,49 @@ export default function Cart() {
                     onChange={(e) => {
                       setCouponCode(e.target.value);
                       setCouponMessage('');
-                      setDiscount(0);
-                      setCouponApplied(false);
                     }}
                   />
 
-                  <button onClick={applyCoupon}>Apply</button>
+                  <button onClick={applyCoupon}>
+                    Apply
+                  </button>
                 </div>
 
                 {couponMessage && (
-                  <p className={couponApplied ? 'coupon-success' : 'coupon-error'}>{couponMessage}</p>
+                  <p
+                    className={
+                      couponApplied ? 'coupon-success' : 'coupon-error'
+                    }
+                  >
+                    {couponMessage}
+                  </p>
                 )}
               </div>
+
 
               <div className="summary-row">
                 <span>Shipping</span>
                 <strong>Free</strong>
               </div>
 
-              {discount > 0 && (
+
+              {discountAmount > 0 && (
                 <div className="summary-row discount-row">
-                  <span>Discount ({discount}%)</span>
-                  <strong>-{money(discountAmount)}</strong>
+                  <span>Discount{cart.coupon ? ` (${cart.coupon})` : ''}</span>
+                  <strong>-${discountAmount.toFixed(2)}</strong>
                 </div>
               )}
 
+
               <div className="summary-row total">
                 <span>Total</span>
-                <strong>{money(total)}</strong>
+                <strong>${total.toFixed(2)}</strong>
               </div>
 
-              <button className="checkout-btn" onClick={() => navigate('/checkout')} disabled={busy}>
+              <button
+                className="checkout-btn"
+                onClick={() => navigate('/checkout')}
+              >
                 Proceed to Checkout
               </button>
             </div>

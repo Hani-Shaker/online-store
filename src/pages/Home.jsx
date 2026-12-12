@@ -117,11 +117,10 @@ function HomeProductCard({ product }) {
           type="button"
           onClick={handleWishlist}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border backdrop-blur-sm transition-colors ${
-            wishlisted
+          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border backdrop-blur-sm transition-colors ${wishlisted
               ? 'border-rose-500 bg-rose-500 text-white'
               : 'border-line bg-surface/90 text-fg-soft hover:text-rose-500'
-          }`}
+            }`}
         >
           <Heart size={16} className={wishlisted ? 'fill-current' : ''} />
         </button>
@@ -171,7 +170,7 @@ export default function Home() {
 
   return (
     <div className="space-y-16 pb-16">
-      {/* Full-width Hero */}
+      {/* Hero section */}
       <section className="relative overflow-hidden bg-[#050A18] text-white">
         <div
           aria-hidden="true"
@@ -184,8 +183,6 @@ export default function Home() {
 
         <div className="relative mx-auto grid max-w-[1600px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
           <div className="space-y-6">
-
-
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Discover Essentials Built for <span className="text-indigo-400">Everyday Life</span>
             </h1>
@@ -226,7 +223,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Hero Spotlight Card */}
+          {/* right column */}
           <div className="mx-auto w-full max-w-md lg:ml-auto">
             {heroSpotlight ? (
               <Link
@@ -262,7 +259,7 @@ export default function Home() {
               <div className="grid aspect-[4/3] place-items-center rounded-3xl border border-white/10 bg-white/5 p-8 text-center">
                 <div className="space-y-3">
                   <ShoppingBag size={48} className="mx-auto text-indigo-400" />
-                  <p className="text-lg font-bold text-white">Seven Store</p>
+                  <p className="text-lg font-bold text-white">Koda Store</p>
                   <p className="text-sm text-white/60">Explore our latest arrivals and best sellers.</p>
                 </div>
               </div>
@@ -376,7 +373,7 @@ export default function Home() {
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl font-extrabold sm:text-3xl">Ready to upgrade your everyday setup?</h2>
             <p className="text-sm text-white/70 sm:text-base">
-              Explore the full Seven Store catalog, save your favorites to your wishlist, and track orders effortlessly.
+              Explore the full Koda Store catalog, save your favorites to your wishlist, and track orders effortlessly.
             </p>
           </div>
           <Link
