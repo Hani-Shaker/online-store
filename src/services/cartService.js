@@ -11,8 +11,7 @@ const normalizeCartItem = (item) => {
     return {
         ...item,
         id: prodID,
-        prodID,
-        productId: item?.productId || prodID,
+        productId: prodID,
         name: item?.name || prodData?.name || 'Product',
         category:
             item?.category?.name ||
@@ -81,13 +80,11 @@ export const getCartItems = async () => {
     return cart.items;
 };
 
-// The id is sent under both names: the app already used `productId` (Wishlist)
-// and `prodID` (here) for the same endpoint, so whichever the API reads gets it.
-export const addToCart = (productId, quantity = 1) =>
-    api.post('/carts/items', { productId, prodID: productId, quantity });
+export const addToCart = (prodID, quantity = 1) =>
+    api.post('/carts/items', { productId: prodID, quantity });
 
-export const updateCartItemQuantity = async (productId, quantity) => {
-    const { data } = await api.patch('/carts/items', { productId, prodID: productId, quantity });
+export const updateCartItemQuantity = async (prodID, quantity) => {
+    const { data } = await api.patch('/carts/items', { productId: prodID, quantity });
     return normalizeCart(data);
 };
 

@@ -73,7 +73,7 @@ export default function ProductCard({ product, index = 0 }) {
     if (!isLoggedIn) return requireLogin();
     setAdding(true);
     try {
-      await addToCart(id);
+      await addToCart(id, 1);
       await refreshCart();
       toast.success('Added to cart');
       setAdded(true);
