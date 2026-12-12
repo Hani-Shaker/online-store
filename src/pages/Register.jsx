@@ -34,7 +34,7 @@ export default function Register() {
       <div className="mb-6 text-center">
         <div className="mb-4 flex items-center justify-center gap-2 text-accent">
           <Zap size={32} />
-          <span className="text-3xl font-bold">Koda Store</span>
+          <span className="text-3xl font-bold">Seven Store</span>
         </div>
         <h1 className="text-2xl font-bold text-fg">Create an account</h1>
         <p className="mt-2 text-muted">Join us and start shopping</p>

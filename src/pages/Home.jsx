@@ -259,7 +259,7 @@ export default function Home() {
               <div className="grid aspect-[4/3] place-items-center rounded-3xl border border-white/10 bg-white/5 p-8 text-center">
                 <div className="space-y-3">
                   <ShoppingBag size={48} className="mx-auto text-indigo-400" />
-                  <p className="text-lg font-bold text-white">Koda Store</p>
+                  <p className="text-lg font-bold text-white">Seven Store</p>
                   <p className="text-sm text-white/60">Explore our latest arrivals and best sellers.</p>
                 </div>
               </div>
@@ -373,7 +373,7 @@ export default function Home() {
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl font-extrabold sm:text-3xl">Ready to upgrade your everyday setup?</h2>
             <p className="text-sm text-white/70 sm:text-base">
-              Explore the full Koda Store catalog, save your favorites to your wishlist, and track orders effortlessly.
+              Explore the full Seven Store catalog, save your favorites to your wishlist, and track orders effortlessly.
             </p>
           </div>
           <Link
