@@ -1,4 +1,4 @@
-﻿
+
 import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import GuestRoute from "./routes/GuestRoute";
@@ -10,6 +10,8 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 
@@ -30,10 +32,10 @@ export default function App() {
         <Route path="/products/:id" element={<ProductDetails />} />
 
         <Route element={<GuestRoute />}>
-          <Route path="/register" element={P("Register")} />
+          <Route path="/register" element={<Register />} />
           <Route path="/verify-otp" element={P("Verify OTP")} />
           <Route path="/login" element={<Login />} />
-          <Route path="/forgot-password" element={P("Forgot Password")} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
         </Route>
 
         <Route element={<UserRoute />}>
